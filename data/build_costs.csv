@@ -1,0 +1,10 @@
+id,run_date,actor_kind,what_was_built,compute_units,platform_usage_usd,duration_secs,notes
+B01,2026-12-02,text and file Base64 converter,"Docker build, Python base image",0.004293,0.00085867,,
+B02,2026-12-02,file downloader,"Docker build, Python base image",0.00634222,0.00126844,5.708,
+B03,2026-12-02,file downloader,"Docker build, Python base image, build cache used",0.00689667,0.00137933,,
+B04,2026-12-02,Python code runner for dataset rows,"Docker build, Python base image",0.00445667,0.00089133,,
+B05,2026-12-02,Python code runner for dataset rows,"Docker build, Python base image",,0.00089511,,compute units not recorded
+B06,2026-12-02,media converter (ffmpeg),Docker build that installs ffmpeg with apt,0.061911,0.012382,55.72,
+B07,2026-12-02,video frame extractor (ffmpeg),Docker build that installs ffmpeg with apt,,0.012083,,compute units not recorded
+B08,2026-12-02,video frame extractor (ffmpeg),"rebuild after a code change, apt layer cached from B07",,0.002096,,compute units not recorded
+B09,2026-12-02,speech synthesis,build that FAILED input-schema validation before the image started,0.00111,,1,USD not recorded; duration 1000 ms

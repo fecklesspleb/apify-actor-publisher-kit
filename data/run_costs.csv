@@ -1,0 +1,35 @@
+id,run_date,time_et,actor_kind,memory_mb,wall_secs,scenario,rows,events_recorded,event_list_prices_usd,event_list_charge_usd,platform_usage_usd,usage_pct_of_list_charge,notes
+R01,2026-12-02,10:17 AM,text and file Base64 converter,256,,encode 1 short text,1,text-converted:1,text-converted:0.0005,0.0005,0.00015475,30.9,
+R02,2026-12-02,10:17 AM,text and file Base64 converter,256,,"3 texts, 1 invalid (free error row)",3,text-converted:2,text-converted:0.0005,0.001,0.00015982,16.0,invalid item produced a row but no event
+R03,2026-12-02,,text and file Base64 converter,256,2.973,"1 text, 1 public file, 1 blocked private URL",3,text-converted:1;file-converted:1,text-converted:0.0005;file-converted:0.001,0.0015,0.00016246,10.8,blocked URL row was free
+R04,2026-12-02,3:01 PM,file downloader,256,,"default input, 2 files saved",2,apify-actor-start:1;file:2,apify-actor-start:5e-05;file:0.001,0.00205,0.00027897,13.6,peak memory about 64 MB
+R05,2026-12-02,3:01 PM,file downloader,256,,4 image URLs into one ZIP,4,apify-actor-start:1;file:4,apify-actor-start:5e-05;file:0.001,0.00405,0.0002626,6.5,peak memory about 71 MB; a scheduled ZIP event was not charged yet
+R06,2026-12-02,11:01 AM,file downloader,256,,"default input, 2 files saved (previous build)",2,apify-actor-start:1;file:2,apify-actor-start:5e-05;file:0.001,0.00205,0.00028909,14.1,peak memory about 63 MB
+R07,2026-12-02,11:01 AM,file downloader,256,,4 image URLs into one ZIP (previous build),4,apify-actor-start:1;file:4,apify-actor-start:5e-05;file:0.001,0.00405,0.00026562,6.6,peak memory about 65 MB
+R08,2026-12-02,10:34 AM,Python code runner for dataset rows,256,,"built-in demo input, 5 rows in, 4 out",5,,,0,0.00032475,,demo run is free; 1 row failed on purpose
+R09,2026-12-02,10:34 AM,Python code runner for dataset rows,256,,identity function over 1 row,1,code-run:1;result-rows-100:1,code-run:0.003;result-rows-100:0.001,0.004,0.00020374,5.1,
+R10,2026-12-02,1:04 PM,Python code runner for dataset rows,256,,"group-by over 3 rows, 2 out",3,code-run:1;result-rows-100:1,code-run:0.003;result-rows-100:0.001,0.004,0.00018994,4.7,
+R11,2026-12-02,7:43 AM,Python code runner for dataset rows,256,,"50 rows from a dataset, 2 columns added",50,code-run:1;result-rows-100:1,code-run:0.003;result-rows-100:0.001,0.004,0.00083469,20.9,
+R12,2026-12-02,7:43 AM,Python code runner for dataset rows,256,,"3 rows, 1 s timeout, one row ignores the signal and is killed",3,code-run:1;result-rows-100:1,code-run:0.003;result-rows-100:0.001,0.004,0.00033925,8.5,
+R13,2026-12-02,7:44 AM,Python code runner for dataset rows,1024,8.488,"pip install pandas, 3 rows through a DataFrame",3,code-run:1;result-rows-100:1;packages-installed:1,code-run:0.003;result-rows-100:0.001;packages-installed:0.004,0.008,0.00074034,9.3,8.488 s covers the install plus the short batch (from the run summary)
+R14,2026-12-02,,dataset flatten and export,256,3.18,"20 rows, flatten, CSV export file",20,item-output:20;input-items-1000:1;file-export:1,item-output:0.00025;input-items-1000:0.0015;file-export:0.003,0.0095,0.00074987,7.9,
+R15,2026-12-02,,dataset flatten and export,256,,"8 rows from a CSV URL, XLSX export file",8,item-output:8;input-items-1000:1;file-export:1,item-output:0.00025;input-items-1000:0.0015;file-export:0.003,0.0065,0.000317,4.9,
+R16,2026-12-02,,dataset flatten and export,256,,default console input (demo rows),4,,,0,0.000271,,demo run is free
+R17,2026-12-02,,social feed API client,256,,3 posts for one account (default input),5,apify-actor-start:1;item:4,apify-actor-start:5e-05;item:0.0008,0.00325,0.000282,8.7,"5 rows: 1 profile, 3 posts, 1 skipped (skipped is free)"
+R18,2026-12-02,,social feed API client,256,,"40 unknown handles, 12 lookups fit the cost cap",40,apify-actor-start:1,apify-actor-start:5e-05,0.00005,0.000533,1066.0,"40 free error rows, 14 HTTP requests; this run cost more in compute than its one start event"
+R19,2026-12-02,,social feed API client,,,"13 rows, stopped by the $0.01 cap",13,apify-actor-start:1;item:12,apify-actor-start:5e-05;item:0.0008,0.00965,0.000329,3.4,memory not recorded in the log
+R20,2026-12-02,12:22 PM,GitHub search API client,512,,"1 query, 10 repository rows",10,result-row:10,result-row:0.0006,0.006,0.000271,4.5,
+R21,2026-12-02,12:22 PM,GitHub search API client,512,,"1 query, 1 repository row",1,result-row:1,result-row:0.0006,0.0006,0.000223,37.2,
+R22,2026-12-02,,"list cleaner (dedupe, email checks)",256,,"built-in sample, 3 rows",3,,,0,0.000332,,sample run is free
+R23,2026-12-02,,"list cleaner (dedupe, email checks)",256,,"5 rows in, 2 duplicates dropped, 3 out",3,row:3,row:0.0004,0.0012,0.000476,39.7,
+R24,2026-12-02,,"list cleaner (dedupe, email checks)",256,,"500-row dataset, stopped by the $0.02 cap at 50 rows",50,row:50,row:0.0004,0.02,0.000894,4.5,
+R25,2026-12-02,10:48 AM,video frame extractor (ffmpeg),2048,,6 JPEG frames plus a contact sheet from a short clip,7,frame-extracted:6;contact-sheet:1,frame-extracted:0.0015;contact-sheet:0.003,0.012,0.001431,11.9,
+R26,2026-12-02,10:49 AM,video frame extractor (ffmpeg),2048,,6 WebP frames plus a sheet from a 30 s clip,7,frame-extracted:6;contact-sheet:1,frame-extracted:0.0015;contact-sheet:0.003,0.012,0.000915,7.6,
+R27,2026-12-02,10:48 AM,video frame extractor (ffmpeg),2048,,cap of $0.006 reached after 2 frames plus the sheet,3,frame-extracted:2;contact-sheet:1,frame-extracted:0.0015;contact-sheet:0.003,0.006,0.001105,18.4,"event counts read back as 0 at first, correct on a later GET"
+R28,2026-12-02,10:48 AM,video frame extractor (ffmpeg),2048,,4 unsupported or invalid URLs (all skipped),4,,,0,0.000895,,4 free skipped rows
+R29,2026-12-02,10:47 AM,media converter (ffmpeg),4096,,5 s clip to MP3,1,audio-minute:1,audio-minute:0.002,0.002,0.001715,85.8,event price shown is the price at the time of the run
+R30,2026-12-02,,media converter (ffmpeg),4096,,5 s clip to 480p MP4,1,video-minute-sd:1,video-minute-sd:0.008,0.008,0.002116,26.4,event price shown is the price at the time of the run
+R31,2026-12-02,,media converter (ffmpeg),4096,,5 s clip to GIF,1,gif:1,gif:0.01,0.01,0.002559,25.6,event price shown is the price at the time of the run
+R32,2026-12-02,,media converter (ffmpeg),4096,107.833,"60 s 1080p video, two-pass size-target to 25 MB MP4",1,video-minute-hd:1,video-minute-hd:0.03,0.03,0.023418,78.1,"0.119814 compute units (0.023963 USD at 0.20 per CU, slightly above the reported usage total); the platform bills wall clock including download, upload and start-up; event price shown is the price at the time of the run"
+R33,2026-12-02,,media converter (ffmpeg),4096,,"2 files with a $0.01 cap: 1 converted, 1 skipped as over the cap",2,video-minute-sd:1,video-minute-sd:0.008,0.008,0.000919,11.5,"second row free, status cost_limit"
+R34,2026-12-02,2:07 PM,throttled HTTP fetcher (1 request per second),256,54.062,"20 URLs, 1 request per second, 5 rows per URL",100,,,0,0.001373,,"20 requests, all HTTP 200; no pricing configured; wall time from the run start and finish stamps"
